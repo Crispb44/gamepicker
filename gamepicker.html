@@ -496,9 +496,9 @@ function recomputeRanks(){
 recomputeRanks();
 var TID={ATL:1,BOS:2,BKN:3,CHA:4,CHI:5,CLE:6,DAL:7,DEN:8,DET:9,GSW:10,HOU:11,IND:12,LAC:13,LAL:14,MEM:15,MIA:16,MIL:17,MIN:18,NOP:19,NYK:20,OKC:21,ORL:22,PHI:23,PHX:24,POR:25,SAC:26,SAS:27,TOR:28,UTA:29,WAS:30};
 const PP={
-  "Stephon Castle":{t:"perim",fr:false,to:"low",b2b:false,hp:false,exp:"sophomore",lastFPG:22.9,role:"Locked-in starter, usage grew steadily through rookie year"},
-  "Dylan Harper":{t:"paint",fr:false,to:"low",b2b:false,hp:false,exp:"sophomore",lastFPG:14.4,role:"2nd season. 2025-26 rookie year: 11.8 pts / 3.4 reb / 3.9 ast in 22.6 mpg (69 games). Now the projected PG starter (opening night 18/7/5), so role is bigger than last season - treat 14.4 as a floor-ish baseline, not a ceiling"},
-  "Darryn Peterson":{ms:-1,t:"perim",fr:false,to:"receiver drops inflate raw TO; bad pass rate is low",b2b:false,hp:false,exp:"rookie",lastFPG:null,role:"No NBA track record - projected starter but rookie role/efficiency unproven"},
+  "Stephon Castle":{t:"perim",fr:false,to:"low",b2b:false,hp:false,exp:"sophomore",lastFPG:22.9,role:"Locked-in starter, usage grew steadily through rookie year. 2026-27 pattern (36 games): best against weak defences that force few turnovers (27.6 FPG in 10 games), 19 against strong defences; opponent pace makes no difference"},
+  "Dylan Harper":{t:"paint",fr:false,to:"low",b2b:false,hp:false,exp:"sophomore",lastFPG:14.4,role:"2nd season. 2025-26 rookie year: 11.8 pts / 3.4 reb / 3.9 ast in 22.6 mpg (69 games). Now the projected PG starter (opening night 18/7/5), so role is bigger than last season - treat 14.4 as a floor-ish baseline, not a ceiling. 2026-27 pattern (26 games): pace matters most - 24 FPG against fast teams, 18 against slow ones"},
+  "Darryn Peterson":{ms:-1,t:"perim",fr:false,to:"receiver drops inflate raw TO; bad pass rate is low",b2b:false,hp:false,exp:"rookie",lastFPG:null,role:"No NBA track record - projected starter but rookie role/efficiency unproven. 2026-27 pattern (26 games): struggles against high-steal, high-pressure teams (14 FPG), 21+ against the rest"},
   "AJ Dybantsa":{ms:2,mcap:.20,t:"paint",fr:false,to:"moderate",b2b:false,hp:false,ftf:true,exp:"rookie",lastFPG:null,role:"No NBA track record - top pick but rookie role/efficiency unproven. Anthony Davis was traded away from Washington on 29 Dec 2026, so more shots and usage are available to him than his season averages show."},
   "Cameron Boozer":{t:"front",fr:true,to:"moderate",b2b:false,hp:false,exp:"rookie",lastFPG:null,role:"Starting big for Memphis. Evidence from 2026-27 (7 NBA games, so he is not an unknown): played 25-37 minutes every game (avg 31.6) and averaged 25.9 FPG, range 18.5 to 37, with 28+ in 2 of 7. The role is established but the sample is small, so centre the projection around 24-26 FPG with a range of roughly 19-32 and treat 28+ as upside rather than the expectation"},
   "Evan Mobley":{t:"front",fr:false,to:"low",b2b:false,hp:false,exp:"vet",lastFPG:25.5,role:"Established elite two-way starter, proven volume (65 games, 31.9 mpg)"},
@@ -509,7 +509,7 @@ const PP={
   "Coby White":{t:"perim",fr:false,to:"low",b2b:false,hp:false,exp:"vet",lastFPG:16.3,role:"Established starter/primary scorer but only 50 games last season - below typical elite-guard volume"},
   "Scoot Henderson":{t:"paint",fr:false,to:"moderate",b2b:false,hp:true,exp:"vet",lastFPG:13.2,role:"Rotation PG, only 30 games last season and limited volume - verify current role before trusting high-end projections"},
   "Jaylon Tyson":{t:"twow",fr:false,to:"low",b2b:false,hp:false,exp:"sophomore",lastFPG:15.1,role:"Rotation wing, 26.9 mpg last season - solid but not a high-FPG profile yet"},
-  "Kyshawn George":{mm:"team",t:"perim",fr:false,to:"low",b2b:true,hp:true,exp:"sophomore",lastFPG:18.5,role:"Emerging starter, breakout second season (29 mpg)"},
+  "Kyshawn George":{mm:"team",t:"perim",fr:false,to:"low",b2b:true,hp:true,exp:"sophomore",lastFPG:18.5,role:"Emerging starter, breakout second season (29 mpg). 2026-27 pattern (31 games): pace matters most - 24.6 FPG against fast teams, about 20 against slow ones"},
   "Caleb Wilson":{t:"twow",fr:true,to:"moderate",b2b:false,hp:false,exp:"rookie",lastFPG:null,role:"Starting forward for Chicago. Evidence from 2026-27 (7 NBA games, so he is not an unknown): played 31-38 minutes every game (avg 33.7) and averaged 25.4 FPG, but with a wide range of 11.5 to 39.5 and 28+ in 3 of 7. The role is established but the sample is small, so centre the projection around 23-26 FPG with a wide range of roughly 17-33 and treat 28+ as upside rather than the expectation"},
   "Joan Beringer":{t:"front",fr:true,to:"low",b2b:false,hp:false,exp:"sophomore",lastFPG:6.0,role:"Deep bench rookie year - only 7.9 mpg across 40 games. Hype around his upside has outpaced actual production so far"},
   "Peyton Watson":{t:"twow",fr:false,to:"low",b2b:false,hp:false,exp:"vet",lastFPG:16.8,role:"Starting wing for Cleveland (traded there in the 2026 offseason), 3&D role with steal and block upside. 2026-27 so far (6 games, 28 mpg): 16.4 FPG, in line with last season, but a wide swing from 8 to 28.5. Listed day-to-day and missed the 11/02 game"},
@@ -2141,6 +2141,16 @@ function mdlBig3F(p,g){if(!mdlIsBig(p))return null;var t=mdlT3(g.opp);if(!t)retu
 var PACE_K={"Dylan Harper":3,"PJ Washington":3,"P.J. Washington":3};
 function mdlPaceP(p,g){var k=PACE_K[p.name];if(!k)return null;var T=STATS&&STATS.teams,t=T&&T[g.opp],A=mdlTeamAvg();if(!t||!t.pa||!A.pa)return null;
   var x=mdlClamp(k*(t.pa/A.pa-1),-.10,.10),pc=Math.round(x*100);return{f:1+x,why:Math.abs(pc)>=1?(pc>0?"Fast game - pace drives his scoring":"Slow game - pace drives his scoring")+" ("+(pc>0?"+":"")+pc+"%)":""}}
+// GUARD PROFILES (Jan 1 2027, user decision; full game logs to Dec 31, tested on weak defence, ball pressure and pace for each of his guards):
+// Castle (36 games): defence per POSSESSION decides it (24.0 vs weak, 19.1 vs strong; pace nothing), best when they also force few turnovers (27.6 in 10 games).
+//   The normal matchup uses points per game, so slow leaky teams (Charlotte) looked like good defences - this corrects that.
+// Peterson (26 games): ball pressure decides it (14.1 vs the high-steal third, 21+ against the rest).
+// Harper and George = pace (already in PACE_K / mm:"team"). Spencer, Bridges = minutes only. Brown = no reliable pattern. Small samples: kept small, capped +/-5% (the normal matchup already catches part of it).
+//   d = x (points allowed per possession vs average - 1), s = x (1 - opponent's own steals vs average)
+var GUARD_K={"Stephon Castle":{d:.7,s:.1},"Darryn Peterson":{d:0,s:.35}};
+function mdlGuardF(p,g){var k=GUARD_K[p.name];if(!k)return null;var T=STATS&&STATS.teams,t=T&&T[g.opp],A=mdlTeamAvg();if(!t||!t.pa||!t.dr||t.tstl==null||!A.pa||!A.dr||!A.tstl)return null;
+  var dx=(t.dr/t.pa)/(A.dr/A.pa)-1,sx=1-t.tstl/A.tstl,x=mdlClamp(k.d*dx+k.s*sx,-.05,.05),pc=Math.round(x*100);
+  return{f:1+x,why:Math.abs(pc)>=1?(pc>0?"Good":"Bad")+" opponent type for him - "+(k.d?(dx>=0?"weak":"strong")+" defence per possession, ":"")+(sx>=0?"low":"high")+" ball pressure ("+(pc>0?"+":"")+pc+"%)":""}}
 // COIN-FLIP PLAYERS (Dec 22 2026, user decision): no matchup factor predicted Spencer's games in weeks 1-9 (his score swings about +/-35% at random).
 // For these players the BOOKMAKER line is used as the projection whenever it is available (checked automatically within 48h of tip-off, 4 credits per game, cached 6h).
 var COIN={"Cam Spencer":1};
@@ -2276,6 +2286,7 @@ function mdlGame(p,g,games){
   var rf=mdlRimF(p,g);if(rf){f*=rf.f;if(rf.why)why.push(rf.why)}
   var b3=mdlBig3F(p,g);if(b3){f*=b3.f;if(b3.why)why.push(b3.why)}
   var pp3=mdlPaceP(p,g);if(pp3){f*=pp3.f;if(pp3.why)why.push(pp3.why)}
+  var gdf=mdlGuardF(p,g);if(gdf){f*=gdf.f;if(gdf.why)why.push(gdf.why)}
   var trf=mdlTradeF(g);if(trf){f*=trf.f;why.push(trf.why)}
   var obp=mdlOnBall(p,g);if(obp){f*=obp.f;why.push(obp.why)}
   var tv=mdlTovF(p,g);if(tv){f*=tv.f;if(tv.why)why.push(tv.why)}
@@ -2441,7 +2452,7 @@ function mplanLoad(){try{return JSON.parse(localStorage.getItem(MPLAN_KEY)||"nul
 //  - only starts once the stats file AND injury report have loaded, so the page's own loading steps can't create fake flip-flops
 //  - one line per player: "was" = the plan when you last tapped Got it, "now" = the current plan; if it's changed back, the line disappears
 //  - a new tool version resets tracking quietly (formula changes are not news); listed in the same order as the player list below
-var MDL_VER="2026-12-30b",MDL_LOADED={stats:false,inj:false};
+var MDL_VER="2027-01-01a",MDL_LOADED={stats:false,inj:false};
 function mplanTrack(list){
   var st=mplanLoad(),wk=getWkRange().s;if(st.wk!==wk||st.ver!==MDL_VER){st={wk:wk,ver:MDL_VER,d:{},ch:[]}}
   st.ch=(st.ch||[]).filter(function(c){return c&&c.id});
